@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.controls label { display: grid; gap: 5px; }
+input, select, button { font: inherit; padding: 5px; }
+canvas { border: 1px solid #bbb; width: 100%; height: auto; background: #fbfcff; }
+#message { color: #a22; min-height: 1.2em; }
+table { border-collapse: collapse; margin: 12px 0 20px; }
+th, td { border: 1px solid #bbb; padding: 6px 10px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }

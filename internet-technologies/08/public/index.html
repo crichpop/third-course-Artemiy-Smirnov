@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог книг — поиск и страницы</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<main class="page">
+    <header class="page-header">
+        <p class="eyebrow">Лабораторная работа №8</p>
+        <h1>Каталог книг</h1>
+        <p>Добавляйте книги и отмечайте, какие из них доступны.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Новая книга</h2>
+        <form id="book-form" novalidate>
+            <label for="book-title">Название</label>
+            <input id="book-title" name="title" autocomplete="off">
+            <label for="book-author">Автор</label>
+            <input id="book-author" name="author" autocomplete="off">
+            <label class="checkbox-label" for="book-available">
+                <input id="book-available" name="available" type="checkbox" checked>
+                Доступна
+            </label>
+            <button type="submit">Добавить книгу</button>
+        </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+        <div class="list-header">
+            <h2 id="list-heading">Книги</h2>
+            <button id="refresh-button" class="secondary" type="button">Обновить</button>
+        </div>
+        <div class="filters">
+            <label for="search">Поиск по названию
+                <input id="search" type="search" autocomplete="off" placeholder="Название книги">
+            </label>
+            <label for="available-filter">Доступность
+                <select id="available-filter">
+                    <option value="">Все</option>
+                    <option value="true">Доступные</option>
+                    <option value="false">Недоступные</option>
+                </select>
+            </label>
+            <label for="sort">Сортировка
+                <select id="sort">
+                    <option value="id">По ID</option>
+                    <option value="title">По названию</option>
+                    <option value="author">По автору</option>
+                </select>
+            </label>
+            <label for="order">Направление
+                <select id="order">
+                    <option value="asc">По возрастанию</option>
+                    <option value="desc">По убыванию</option>
+                </select>
+            </label>
+            <label for="limit">На странице
+                <select id="limit">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                </select>
+            </label>
+        </div>
+        <p id="message" role="status" aria-live="polite">Загрузка...</p>
+        <ul id="book-list" class="book-list"></ul>
+        <div class="pagination">
+            <button id="prev" class="secondary" type="button" disabled>Назад</button>
+            <span id="page-info">Нет страниц</span>
+            <button id="next" class="secondary" type="button" disabled>Вперёд</button>
+        </div>
+    </section>
+</main>
+</body>
+</html>
