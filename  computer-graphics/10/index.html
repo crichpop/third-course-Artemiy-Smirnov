@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Освещение 3D-модели</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>Освещение 3D-модели</h1>
+    <div class="controls">
+        <label>Режим <select id="mode"><option value="solid">Закрашенная модель</option><option value="wire">Каркас</option></select></label>
+        <label>Модель
+            <select id="model"><option value="cube">Куб</option><option value="pyramid">Пирамида</option></select>
+        </label>
+        <label>Проекция
+            <select id="projection"><option value="perspective">Перспективная</option><option value="ortho">Ортографическая</option></select>
+        </label>
+        <label>Поворот X, ° <input id="rx" type="number" value="20" step="5"></label>
+        <label>Поворот Y, ° <input id="ry" type="number" value="30" step="5"></label>
+        <label>Поворот Z, ° <input id="rz" type="number" value="0" step="5"></label>
+        <label>Масштаб <input id="scale" type="number" value="1" min="0.1" step="0.1"></label>
+        <label>Расстояние от камеры <input id="distance" type="number" value="5" step="0.5"></label>
+        <label>Фокусное расстояние f <input id="focal" type="number" value="220" min="1" step="10"></label>
+        <label>Цвет передней грани <input id="face-color-1" type="color" value="#e05b50"></label>
+        <label>Цвет задней грани <input id="face-color-2" type="color" value="#4778c7"></label>
+        <label>Освещение <select id="shading"><option value="flat">Flat</option><option value="gouraud">Gouraud</option></select></label>
+        <label>Нормали <select id="normals"><option value="hard">Жёсткие грани</option><option value="smooth">Сглаженные вершины</option></select></label>
+        <label>Ambient <input id="ambient" type="number" min="0" max="1" step="0.05" value="0.15"></label>
+        <label>Strength <input id="strength" type="number" min="0" max="1" step="0.05" value="0.85"></label>
+        <label>Свет X <input id="light-x" type="number" step="0.2" value="-1"></label>
+        <label>Свет Y <input id="light-y" type="number" step="0.2" value="1"></label>
+        <label>Свет Z <input id="light-z" type="number" step="0.2" value="-1"></label>
+    </div>
+    <p><button id="play" type="button">Вращать</button> <button id="reset" type="button">Сброс</button></p>
+    <p id="message" role="status"></p>
+    <canvas id="canvas" width="800" height="500">Нужна поддержка Canvas.</canvas>
+    <p id="stats" role="status"></p>
+    <p id="lighting-info" role="status"></p>
+    <p><button id="depth-demo" type="button">Проверить Z-буфер (два порядка)</button> <span id="demo-result"></span></p>
+    <h2>Координаты вершины</h2>
+    <label for="vertex">Вершина</label> <select id="vertex"></select>
+    <table>
+        <thead><tr><th>Этап</th><th>x</th><th>y</th><th>z</th></tr></thead>
+        <tbody id="vertex-table"></tbody>
+    </table>
+    <p id="screen-point"></p>
+    <h2>Матрица модели 4×4</h2>
+    <table id="matrix" aria-label="Матрица модели 4 на 4"></table>
+</main>
+</body>
+</html>
